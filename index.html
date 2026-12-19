@@ -1,1 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FarmLink | Smart Farm Monitoring</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6f1;color:#203528}
+header{background:#174c35;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0}
+header span{font-size:13px;color:#c7e6d1}
+main{max-width:1100px;margin:30px auto;padding:0 18px}
+h1{margin-bottom:5px}
+.sub{color:#718078;margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:25px 0}
+.card{background:white;padding:22px;border-radius:15px;box-shadow:0 3px 15px #0000000b}
+.card p{color:#78877d;margin:0 0 12px}
+.value{font-size:28px;font-weight:bold}
+.status{color:#16834c;font-weight:bold}
+.panel{background:white;padding:24px;border-radius:15px;margin-top:20px}
+button{background:#176b45;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
+footer{text-align:center;color:#819087;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<h2>🌱 FarmLink</h2>
+<span>SMART FARM MONITORING</span>
+</header>
+<main>
+<h1>Farm Dashboard</h1>
+<p class="sub">Monitor your agricultural electricity system.</p>
 
+<section class="cards">
+<div class="card">
+<p>Connection Status</p>
+<div class="value status">● Offline</div>
+</div>
+<div class="card">
+<p>Voltage</p>
+<div class="value">-- V</div>
+</div>
+<div class="card">
+<p>Current</p>
+<div class="value">-- A</div>
+</div>
+<div class="card">
+<p>Power Consumption</p>
+<div class="value">-- W</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Electricity Monitoring</h2>
+<p>Hardware connection is not configured yet.</p>
+<button onclick="alert('FarmLink hardware integration is coming soon!')">Connect Device</button>
+</section>
+
+<section class="panel">
+<h2>System Overview</h2>
+<p>Live readings, energy usage history and device management will appear here.</p>
+</section>
+</main>
+<footer>FarmLink © 2026 | Smart Agriculture Technology</footer>
+</body>
+</html>
