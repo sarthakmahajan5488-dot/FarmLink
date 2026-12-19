@@ -1,67 +1,277 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FarmLink | Smart Farm Monitoring</title>
+<title>FarmLink | Smart Farm Electricity Monitoring</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6f1;color:#203528}
-header{background:#174c35;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
-header h2{margin:0}
-header span{font-size:13px;color:#c7e6d1}
-main{max-width:1100px;margin:30px auto;padding:0 18px}
-h1{margin-bottom:5px}
-.sub{color:#718078;margin-top:0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:25px 0}
-.card{background:white;padding:22px;border-radius:15px;box-shadow:0 3px 15px #0000000b}
-.card p{color:#78877d;margin:0 0 12px}
-.value{font-size:28px;font-weight:bold}
-.status{color:#16834c;font-weight:bold}
-.panel{background:white;padding:24px;border-radius:15px;margin-top:20px}
-button{background:#176b45;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
-footer{text-align:center;color:#819087;padding:30px}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f6f2;
+  color: #203528;
+}
+
+header {
+  background: #174c35;
+  color: white;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h2 { font-size: 24px; }
+
+header span {
+  font-size: 12px;
+  color: #c7e6d1;
+}
+
+main {
+  max-width: 1150px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+h1 { margin-bottom: 8px; }
+
+.subtitle {
+  color: #75847a;
+  margin-bottom: 25px;
+}
+
+.connection {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.status {
+  font-weight: bold;
+  color: #d97706;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 17px;
+}
+
+.card, .panel {
+  background: white;
+  padding: 23px;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px #00000009;
+}
+
+.card p {
+  color: #75847a;
+  margin-bottom: 13px;
+}
+
+.value {
+  font-size: 29px;
+  font-weight: bold;
+}
+
+.unit {
+  font-size: 14px;
+  color: #78877d;
+}
+
+.panel {
+  margin-top: 22px;
+}
+
+.panel p {
+  color: #75847a;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+button {
+  background: #176b45;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover { background: #105436; }
+
+#message {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #176b45;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #819087;
+}
+
+@media(max-width:500px) {
+  header h2 { font-size: 20px; }
+  .value { font-size: 25px; }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h2>🌱 FarmLink</h2>
-<span>SMART FARM MONITORING</span>
+  <h2>🌱 FarmLink</h2>
+  <span>SMART AGRICULTURE TECHNOLOGY</span>
 </header>
+
 <main>
-<h1>Farm Dashboard</h1>
-<p class="sub">Monitor your agricultural electricity system.</p>
 
-<section class="cards">
-<div class="card">
-<p>Connection Status</p>
-<div class="value status">● Offline</div>
-</div>
-<div class="card">
-<p>Voltage</p>
-<div class="value">-- V</div>
-</div>
-<div class="card">
-<p>Current</p>
-<div class="value">-- A</div>
-</div>
-<div class="card">
-<p>Power Consumption</p>
-<div class="value">-- W</div>
-</div>
-</section>
+  <h1>Farm Dashboard</h1>
+  <p class="subtitle">
+    Monitor and manage your agricultural electricity system.
+  </p>
 
-<section class="panel">
-<h2>Electricity Monitoring</h2>
-<p>Hardware connection is not configured yet.</p>
-<button onclick="alert('FarmLink hardware integration is coming soon!')">Connect Device</button>
-</section>
+  <section class="connection">
+    <div>
+      <strong>Device Connection</strong>
+      <p class="status" id="connectionStatus">● Not connected</p>
+    </div>
+    <button onclick="checkConnection()">Check Connection</button>
+  </section>
 
-<section class="panel">
-<h2>System Overview</h2>
-<p>Live readings, energy usage history and device management will appear here.</p>
-</section>
+  <section class="cards">
+
+    <div class="card">
+      <p>Voltage</p>
+      <div class="value" id="voltage">-- <span class="unit">V</span></div>
+    </div>
+
+    <div class="card">
+      <p>Current</p>
+      <div class="value" id="current">-- <span class="unit">A</span></div>
+    </div>
+
+    <div class="card">
+      <p>Power Consumption</p>
+      <div class="value" id="power">-- <span class="unit">W</span></div>
+    </div>
+
+    <div class="card">
+      <p>Energy Usage</p>
+      <div class="value" id="energy">-- <span class="unit">kWh</span></div>
+    </div>
+
+  </section>
+
+  <section class="panel">
+    <h2>Electricity Monitoring</h2>
+    <p>
+      Live electricity readings will appear here after the
+      FarmLink monitoring hardware is connected.
+    </p>
+    <div id="message">Initializing FarmLink...</div>
+  </section>
+
+  <section class="panel">
+    <h2>System Information</h2>
+    <p>Platform: FarmLink Web Dashboard</p>
+    <p>Database: Firebase Cloud Firestore</p>
+    <p>Hardware: Awaiting device integration</p>
+    <p>System Version: 1.0</p>
+  </section>
+
 </main>
-<footer>FarmLink © 2026 | Smart Agriculture Technology</footer>
+
+<footer>
+  FarmLink © 2026 | Smart Farm Electricity Monitoring
+</footer>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  limit,
+  query
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCQRTiAX86hIaV2pmvkwdz4l9sCNljmync",
+  authDomain: "farmlink-204ed.firebaseapp.com",
+  projectId: "farmlink-204ed",
+  storageBucket: "farmlink-204ed.firebasestorage.app",
+  messagingSenderId: "773829731771",
+  appId: "1:773829731771:web:edd8aba0d443cca94dd09e",
+  measurementId: "G-1LQR021CS5"
+};
+
+const message = document.getElementById("message");
+const status = document.getElementById("connectionStatus");
+
+let db = null;
+
+try {
+  const app = initializeApp(firebaseConfig);
+  db = getFirestore(app);
+
+  message.textContent = "Firebase initialized. Database connection is ready to test.";
+
+} catch (error) {
+  message.textContent = "Firebase initialization failed: " + error.message;
+}
+
+window.checkConnection = async function() {
+
+  if (!db) {
+    status.textContent = "● Initialization failed";
+    return;
+  }
+
+  status.textContent = "● Checking...";
+
+  try {
+    // Checks access to the future device readings collection.
+    const readingsQuery = query(
+      collection(db, "device_readings"),
+      limit(1)
+    );
+
+    await getDocs(readingsQuery);
+
+    status.textContent = "● Database accessible";
+    message.textContent = "Firebase connection successful!";
+
+  } catch (error) {
+
+    status.textContent = "● Access not verified";
+    message.textContent =
+      "Database check: " + error.code +
+      ". Secure database rules or collection setup may be needed.";
+
+  }
+};
+
+</script>
+
 </body>
 </html>
